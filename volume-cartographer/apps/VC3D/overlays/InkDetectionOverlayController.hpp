@@ -5,6 +5,7 @@
 #include <QImage>
 #include <QString>
 
+#include <cstdint>
 #include <filesystem>
 #include <memory>
 #include <optional>
@@ -103,6 +104,7 @@ private:
     std::string _selectedSegmentKey;
     std::unordered_map<std::string, std::filesystem::path> _selectedPathBySegment;
     LoadedImage _selectedImage;
+    std::uint64_t _selectedChannelSignature = 0;  // of the ink channel _selectedImage was made from
     int _opacity{70};
     int _opacityBeforeToggle{70};
     std::string _colormapId;
